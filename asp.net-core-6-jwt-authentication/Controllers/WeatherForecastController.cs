@@ -1,10 +1,14 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using net_core_6_jwt_authentication.Entities;
 
 namespace asp.net_core_6_jwt_authentication.Controllers
 {
     [ApiController]
     [Route("[controller]")]
+
+    [Authorize]
+
     public class WeatherForecastController : ControllerBase
     {
         private static readonly string[] Summaries = new[]
@@ -19,7 +23,7 @@ namespace asp.net_core_6_jwt_authentication.Controllers
             _logger = logger;
         }
 
-        [HttpGet(Name = "GetWeatherForecast"),Authorize]
+        [HttpGet(Name = "GetWeatherForecast")]
         public IEnumerable<WeatherForecast> Get()
         {
             return Enumerable.Range(1, 5).Select(index => new WeatherForecast
