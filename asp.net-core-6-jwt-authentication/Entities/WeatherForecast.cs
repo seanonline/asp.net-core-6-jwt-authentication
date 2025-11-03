@@ -1,4 +1,4 @@
-namespace asp.net_core_6_jwt_authentication
+namespace asp.net_core_6_jwt_authentication.Entities
 {
     public class WeatherForecast
     {
